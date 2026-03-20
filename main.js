@@ -3,6 +3,18 @@ const path = require('path');
 const fs = require('fs');
 const { execSync, spawn } = require('child_process');
 
+// Bundled ffmpeg — works on all platforms without installing anything
+let ffmpegStatic;
+try {
+  ffmpegStatic = require('ffmpeg-static');
+  // In packaged app, fix the path from asar to unpacked
+  if (app.isPackaged && ffmpegStatic.includes('app.asar')) {
+    ffmpegStatic = ffmpegStatic.replace('app.asar', 'app.asar.unpacked');
+  }
+} catch (e) {
+  ffmpegStatic = null;
+}
+
 // ── Paths ──────────────────────────────────────────────────────────────────
 const userDataPath = path.join(app.getPath('userData'));
 const configPath = path.join(userDataPath, 'config.json');
@@ -346,6 +358,11 @@ function generateVideoThumb(videoPath) {
 }
 
 function findFfmpeg() {
+  // 1. Use bundled ffmpeg-static first
+  if (ffmpegStatic && fs.existsSync(ffmpegStatic)) {
+    return ffmpegStatic;
+  }
+  // 2. Fallback to system ffmpeg
   try {
     const cmd = process.platform === 'win32' ? 'where ffmpeg' : 'which ffmpeg';
     return execSync(cmd, { timeout: 3000 }).toString().trim().split('\n')[0].trim();
