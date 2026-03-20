@@ -2,7 +2,23 @@
 
 Cross-platform screenshot & screen recording tool.
 
-## Quick Start (Any Platform)
+## Download
+
+Get the latest release for your platform: [Releases](https://github.com/Flowish421/flowtec/releases)
+
+### macOS — "App is damaged" fix
+
+macOS blocks unsigned apps downloaded from the internet. After downloading, open **Terminal** and run:
+
+```bash
+xattr -cr ~/Downloads/FlowTec.app
+```
+
+Then open the app normally. This only needs to be done once.
+
+> If you moved the app to `/Applications` first, run `xattr -cr /Applications/FlowTec.app` instead.
+
+## Quick Start (Development)
 
 ### Requirements
 - [Node.js](https://nodejs.org/) (v18 or newer)
