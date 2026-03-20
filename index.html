@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowTec</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div id="logo-container">
+      <img id="logo" src="assets/icon.png" alt="FlowTec">
+    </div>
+    <div class="nav-items">
+      <button class="nav-btn active" data-panel="home">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-panel="images">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        <span>Images</span>
+      </button>
+      <button class="nav-btn" data-panel="videos">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+        <span>Videos</span>
+      </button>
+      <button class="nav-btn" data-panel="settings">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z"/></svg>
+        <span>Config</span>
+      </button>
+      <button class="nav-btn" data-panel="log">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        <span>Log</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="content">
+    <!-- Header -->
+    <header id="header">
+      <h1>FlowTec</h1>
+      <span class="subtitle">Screen Capture Suite</span>
+    </header>
+
+    <!-- Home Panel -->
+    <section id="panel-home" class="panel active">
+      <div class="status-card">
+        <div class="status-row">
+          <span class="status-label">Status</span>
+          <span id="status-value" class="status-val accent">Ready</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Screenshot</span>
+          <span id="ss-hotkey" class="status-val">Alt+PrintScreen</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Recording</span>
+          <span id="rec-hotkey" class="status-val">Alt+F9</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Display</span>
+          <span id="display-info" class="status-val">Display 1</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Captures</span>
+          <span id="counters" class="status-val">0 screenshots, 0 recordings</span>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button id="btn-screenshot" class="action-btn">Take Screenshot</button>
+        <button id="btn-record" class="action-btn danger-btn">Start Recording</button>
+      </div>
+    </section>
+
+    <!-- Images Panel -->
+    <section id="panel-images" class="panel">
+      <div id="images-grid" class="gallery-grid"></div>
+      <div id="images-empty" class="empty-msg">No screenshots yet</div>
+    </section>
+
+    <!-- Videos Panel -->
+    <section id="panel-videos" class="panel">
+      <div id="videos-grid" class="gallery-grid"></div>
+      <div id="videos-empty" class="empty-msg">No recordings yet</div>
+    </section>
+
+    <!-- Settings Panel -->
+    <section id="panel-settings" class="panel">
+      <!-- Screenshot Hotkey -->
+      <div class="settings-card">
+        <h3 class="card-title">SCREENSHOT</h3>
+        <p class="card-desc">Default: <strong>Alt + PrintScreen</strong> (always active)</p>
+        <div class="card-row">
+          <span>Custom: <span id="ss-custom-key" class="accent">None</span></span>
+          <div class="card-btns">
+            <button id="btn-bind-ss" class="bind-btn">Bind Key</button>
+            <button id="btn-unbind-ss" class="remove-btn">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recording Hotkey -->
+      <div class="settings-card">
+        <h3 class="card-title">RECORDING</h3>
+        <p class="card-desc">Default: <strong>Alt + F9</strong></p>
+        <div class="card-row">
+          <span>Custom: <span id="rec-custom-key" class="accent">None</span></span>
+          <div class="card-btns">
+            <button id="btn-bind-rec" class="bind-btn">Bind Key</button>
+            <button id="btn-unbind-rec" class="remove-btn">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Display Selection -->
+      <div class="settings-card">
+        <h3 class="card-title">DISPLAY</h3>
+        <div class="card-row">
+          <select id="display-select"></select>
+        </div>
+      </div>
+
+      <!-- Audio -->
+      <div class="settings-card">
+        <h3 class="card-title">AUDIO</h3>
+        <div class="card-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="mic-check"> Microphone
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="audio-check" checked> System Audio
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Log Panel -->
+    <section id="panel-log" class="panel">
+      <div id="log-output"></div>
+    </section>
+  </main>
+
+  <!-- Hotkey Bind Modal -->
+  <div id="bind-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Press a key to bind...</h3>
+      <p id="bind-detected" class="accent">Waiting...</p>
+      <button id="bind-cancel" class="remove-btn">Cancel</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
