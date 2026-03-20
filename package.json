@@ -10,7 +10,10 @@
     "build:mac": "electron-builder --mac",
     "build:linux": "electron-builder --linux"
   },
-  "author": "FlowTec",
+  "author": {
+    "name": "FlowTec",
+    "email": "flowtec@users.noreply.github.com"
+  },
   "license": "MIT",
   "devDependencies": {
     "electron": "^33.0.0",
