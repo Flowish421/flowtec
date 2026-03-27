@@ -1,6 +1,6 @@
-# FlowTec - Screen Capture Suite
+# FlowTec — Screen Capture Suite
 
-Cross-platform screenshot & screen recording tool.
+Cross-platform screenshot & screen recording tool with AI integration.
 
 ## Download
 
@@ -20,58 +20,74 @@ Then open the app normally. This only needs to be done once.
 
 ## Quick Start (Development)
 
-### Requirements
-- [Node.js](https://nodejs.org/) (v18 or newer)
-- [ffmpeg](https://ffmpeg.org/download.html) (for screen recording)
-
-### Install & Run
 ```bash
 npm install
 npm start
 ```
 
-That's it! The app will open.
-
 ## Features
-- **Screenshot capture** with configurable global hotkey (default: Alt+PrintScreen)
-- **Screen recording** with ffmpeg (default: Alt+F9)
-- **Image & video gallery** with thumbnails
-- **Dark theme** UI (Medal.tv-inspired)
-- **Claude Code integration** — auto-sends screenshots to Claude
-- Works on **Windows**, **macOS**, and **Linux**
+
+- **Screenshot capture** with configurable global hotkey
+- **Screen recording** with ffmpeg (bundled, zero install)
+- **Video frame extraction** — extract 8 frames from recordings for AI analysis
+- **Mouse button binding** — bind any mouse button (Right, Middle, X1, X2) as hotkey
+- **Multi-monitor live preview** — see all screens in real-time, click to select
+- **Image & video gallery** with thumbnails, drag & drop, and delete
+- **Toast notifications** for all actions
+- **Claude Code integration** — auto-sends screenshots and video frames to Claude
+  - Claude Desktop App
+  - Claude in CMD
+  - Claude in PowerShell / Windows Terminal
+- **Dark theme UI** with glassmorphism and smooth animations
 
 ## Hotkeys
-| Action | Default Hotkey |
-|--------|---------------|
-| Screenshot | Alt + PrintScreen |
-| Start/Stop Recording | Alt + F9 |
 
-Hotkeys can be customized in Settings.
+| Action | Default | Description |
+|--------|---------|-------------|
+| Screenshot | `Alt + PrintScreen` | Capture screen + send to Claude |
+| Recording | `Alt + F9` | Toggle start/stop recording |
+| Video Frames | `Alt + F10` | Toggle: record, then stop + extract frames + send to Claude |
 
-## Building for Distribution
+All hotkeys support keyboard keys and mouse buttons. Configurable in Settings.
+
+## Claude Integration
+
+FlowTec can automatically send captures to Claude:
+
+| Target | What it finds |
+|--------|--------------|
+| Claude Desktop | Claude desktop app window |
+| Claude in CMD | Any open cmd.exe |
+| Claude in PowerShell | PowerShell / Windows Terminal |
+
+When a screenshot is taken, FlowTec types `ss` + Enter in the target window.
+When video frames are extracted, it types `vr` + Enter.
+
+## Building
 
 ```bash
 # Windows
 npm run build:win
 
-# macOS (must be built on a Mac)
+# macOS (build on Mac)
 npm run build:mac
 
 # Linux
 npm run build:linux
 ```
 
-## ffmpeg Installation
+## Requirements
 
-### Windows
-Download from https://ffmpeg.org/download.html and add to PATH.
+- [Node.js](https://nodejs.org/) v18+
+- ffmpeg is bundled automatically (ffmpeg-static)
 
-### macOS
-```bash
-brew install ffmpeg
-```
+## Tech Stack
 
-### Linux
-```bash
-sudo apt install ffmpeg
-```
+- Electron 33
+- ffmpeg-static (bundled)
+- electron-builder (packaging)
+- Pure HTML/CSS/JS (no framework)
+
+## License
+
+MIT

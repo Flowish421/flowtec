@@ -1,6 +1,6 @@
 {
   "name": "flowtec",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "FlowTec Screen Capture Suite — Cross-platform screenshot & recording tool",
   "main": "main.js",
   "scripts": {
@@ -26,9 +26,14 @@
       "output": "dist"
     },
     "files": [
-      "**/*",
-      "!dist/**",
-      "!PLAN.md"
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "assets/**",
+      "package.json",
+      "node_modules/ffmpeg-static/**"
     ],
     "asarUnpack": [
       "node_modules/ffmpeg-static/**"
